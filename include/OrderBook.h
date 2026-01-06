@@ -2,20 +2,19 @@
 #define ORDERBOOK_H
 
 #include <map>
-#include <vector>
+#include <deque>
 #include "Order.h"
 
-class OrderBook {
-    private:
-        std::map<long long int, std::vector<Order>, std::greater<long long int>> bids;
-        std::map<long long int, std::vector<Order>> asks;
+class OrderBook
+{
+private:
+    std::map<long long int, std::deque<Order>, std::greater<long long int>> bids;
+    std::map<long long int, std::deque<Order>> asks;
 
-    public:
-        void addOrder(Order& order);
+public:
+    void addOrder(Order &order);
 
-        void matchOrders();
-
-        void printOrderBook();
+    void printOrderBook();
 };
 
 #endif
