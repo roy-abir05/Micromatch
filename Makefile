@@ -29,3 +29,6 @@ $(TARGET): $(OBJ)
 # Clean Up: Remove binaries and object files
 clean:
 	rm -f src/*.o $(TARGET)
+
+bench:
+	$(CXX) $(CXXFLAGS) -D BENCHMARK_MODE -o market_benchmark src/main.cpp src/OrderBook.cpp

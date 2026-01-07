@@ -12,6 +12,12 @@ A high-performance Limit Order Book (LOB) implementation in C++ designed to simu
   - Market Order simulation (via aggressive Limit pricing)
 - **Maker-Taker Execution:** Prevents book crossing by executing at the resting (Maker) price.
 
+## Performance Benchmarks
+Tested on AMD Ryzen 5 5500U (12) @ 2.10 GHz, Single-Threaded:
+- **Throughput:** ~12.3 Million orders/second
+- **Latency:** ~80 nanoseconds per order
+- **Conditions:** 1,000,000 randomized orders, 64-bit price range ($10^{15}$), mixed Buy/Sell operations.
+
 ## Complexity Analysis
 
 | Operation       | Time Complexity  | Logic                                        |

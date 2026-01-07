@@ -18,7 +18,9 @@ void matchOrders(Order &incoming, BookType &book)
 
         int tradeQty = std::min(incoming.quantity, existingOrder.quantity);
 
-        std::cout << "Target Locked: Matched " << tradeQty << " shares @ $" << existingOrder.price << std::endl;
+#ifndef BENCHMARK_MODE
+        std::cout << "  [EXEC] Trade: " << tradeQty << " @ " << existingOrder.price << std::endl;
+#endif
 
         incoming.quantity -= tradeQty;
         existingOrder.quantity -= tradeQty;
