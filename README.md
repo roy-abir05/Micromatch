@@ -7,7 +7,7 @@ A high-performance Limit Order Book (LOB) implementation in C++ designed to simu
 - **Price-Time Priority:** Matches orders based on best price, then FIFO logic.
 - **Efficient Data Structures:**
   - `std::map`: Used for Price Levels to keep the book sorted ($O(\log N)$ insertion/deletion).
-  - Utilizes a `std::unordered_map<OrderID, OrderIterator>` to provide $O(1)$ time complexity for order cancellations and modifications, bypassing the need for a linear search through the book
+  - `std::unordered_map<OrderID, OrderIterator>`: Used to provide $O(1)$ time complexity for order cancellations and modifications, bypassing the need for a linear search through the book.
   - `std::deque`: Used for Order Queues to enable $O(1)$ front-of-queue execution.
 - **Support for Order Types:**
   - Limit Orders (Good-Till-Cancelled)
