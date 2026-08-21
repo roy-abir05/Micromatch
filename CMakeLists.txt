@@ -24,7 +24,7 @@ include_directories(include)
 # Define source files
 set(SOURCES
     src/main.cpp
-    src/OrderBook.cpp
+    src/Book.cpp
 )
 
 # --- The Interactive Engine ---
