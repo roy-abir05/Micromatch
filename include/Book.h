@@ -1,20 +1,21 @@
-#ifndef ORDERBOOK_H
-#define ORDERBOOK_H
+#pragma once
 
+#include <vector>
 #include <map>
-#include <deque>
-#include "Order.h"
+#include <unordered_map>
 
-class OrderBook
+struct Order;
+struct Limit;
+
+struct Book
 {
-private:
-    std::map<long long int, std::deque<Order>, std::greater<long long int>> bids;
-    std::map<long long int, std::deque<Order>> asks;
+    std::vector<Order> orders;
+    Order *free_list_head{nullptr};
+    std::map<long long int, Limit *> ask;
+    std::map<long long int, Limit *, std::greater<long long int>> bid;
+    std::unordered_map<long long int, Order *> order_map;
+    Limit *highest_bid{nullptr};
+    Limit *lowest_ask{nullptr};
 
-public:
-    void addOrder(Order &order);
-
-    void printOrderBook();
+    Book();
 };
-
-#endif
