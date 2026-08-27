@@ -51,6 +51,37 @@ void Book::add_order(long long int id, bool is_buy, long long int price, long lo
     ++new_order->parent_limit->order_count;
 }
 
+void Book::cancel_order(long long int id)
+{
+    auto it = order_map.find(id);
+    if(it==order_map.end()) return;
+
+    Order* order = it->second;
+
+    order->parent_limit->total_volume -= order->quantity;
+            --order->parent_limit->order_count;
+
+    if(order->parent_limit->head == order){
+        order->parent_limit->head = order->next;
+        if(order->next==nullptr){
+            if(order->is_buy) bid.erase(order->price);
+            else ask.erase(order->price);
+            delete order->parent_limit;
+        }
+    }
+    else if(order->parent_limit->tail == order){
+        order->parent_limit->tail = order->prev;
+    }
+
+    if(order->prev != nullptr) order->prev->next = order->next;
+    if(order->next != nullptr) order->next->prev = order->prev;
+
+    order_map.erase(id);
+    
+    order->next=free_list_head;
+    free_list_head = order;
+}
+
 Book::Book()
 {
     orders.resize(POOL_SIZE);

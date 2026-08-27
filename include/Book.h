@@ -20,4 +20,5 @@ struct Book
 
     Book();
     void add_order(long long int id, bool is_buy, long long int price, long long int quantity);
+    void cancel_order(long long int id);
 };
