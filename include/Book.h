@@ -1,10 +1,12 @@
 #pragma once
 
+#include "Order.h"
 #include <vector>
 #include <map>
 #include <unordered_map>
 
-struct Order;
+#define POOL_SIZE 1000000
+
 struct Limit;
 
 struct Book
