@@ -1,13 +1,12 @@
 #pragma once
 
 #include "Order.h"
+#include "Limit.h"
 #include <vector>
 #include <map>
 #include <unordered_map>
 
 #define POOL_SIZE 1000000
-
-struct Limit;
 
 struct Book
 {
@@ -20,4 +19,5 @@ struct Book
     Limit *lowest_ask{nullptr};
 
     Book();
+    void add_order(long long int id, bool is_buy, long long int price, long long int quantity);
 };
